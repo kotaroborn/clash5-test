@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="css/style.min.css?v=10122"> <!-- 配信用の軽量版。編集はcss/style.cssで行い、tools/build.shで作り直す(2026-10-02) -->
+    <link rel="stylesheet" href="css/style.min.css?v=10123"> <!-- 配信用の軽量版。編集はcss/style.cssで行い、tools/build.shで作り直す(2026-10-02) -->
 
     <!-- 技名ポップ用の8bit風フォント(Press Start 2P、SIL OFL。2026-10-03に手書き風Permanent Markerから変更)。
          ゲームに同梱し(assets/fonts/)、ネット環境に左右されず表示する。canvasで使うため先読みしておく -->
@@ -156,7 +156,7 @@
     <button class="howto-btn howto-corner" onclick="openHowTo()">HOW<br>TO</button>
     <button id="titleRecordsBtn" class="text-btn" onclick="event.stopPropagation(); openRecords()">RECORDS</button> <!-- 2026-12-20: OPTIONの中に隠れていて気づかれにくいため、タイトルの一番下にも置く -->
     <div class="title-copyright" onclick="event.stopPropagation(); openExtLinkConfirm()">©BORN MAGAZINE 2026</div> <!-- 2026-12-12: タップで公式サイト(外部)へ。確認ポップアップが出る -->
-    <div class="title-version">ver. 1.1.22 TEST</div> <!-- 2026-10-03: ロゴ直下から、画面下の中央(©表記と同じ高さ)へ移動 -->
+    <div class="title-version">ver. 1.1.23 TEST</div> <!-- 2026-10-03: ロゴ直下から、画面下の中央(©表記と同じ高さ)へ移動 -->
 </div>
 
 <!-- デッキ編成シーン: 21枚固定・内訳自由 -->
@@ -681,7 +681,7 @@
             <button id="optionReturnBtn" onclick="openReturnConfirm()">RETURN TO TITLE</button>
         </div>
         <div id="resetConfirmPanel" class="confirm-panel">
-            <p class="confirm-text">本当に進行状況を<br>リセットしてもよろしいですか？</p>
+            <p class="confirm-text">本当に進行状況を<br>リセットしてもよろしいですか？<br><span style="font-size:11px;">(HARD・EASYの進行も消えます)</span></p>
             <div class="confirm-btns">
                 <button onclick="closeResetConfirm()">CANCEL</button>
                 <button onclick="doResetProgress()" class="confirm-ok">OK</button>
@@ -824,11 +824,22 @@
 
 <!-- SUB STORY一覧/閲覧ポップアップ -->
 <!-- STORY選択(2026-10-02): 倒した章と、次に挑む章から選べる。まだの章は？？？ -->
+<!-- 難易度の選択(2026-12-22): EASYかHARDが遊べる時だけ、STORY MODEを押した後に出す -->
+<div id="storyDiffOverlay" class="popup-overlay" onclick="if (event.target.id === 'storyDiffOverlay') closeDifficultySelect()">
+    <div class="popup-panel story-select-panel">
+        <button class="popup-close" onclick="closeDifficultySelect()">×</button>
+        <div class="howto-content">
+            <h2>難易度選択</h2>
+            <div id="storyDiffRows"></div>
+        </div>
+    </div>
+</div>
+
 <div id="storySelectOverlay" class="popup-overlay" onclick="if (event.target.id === 'storySelectOverlay') closeStorySelect()">
     <div class="popup-panel story-select-panel">
         <button class="popup-close" onclick="closeStorySelect()">×</button>
         <div class="howto-content">
-            <h2>STORY選択</h2>
+            <h2 id="storySelectTitle">STORY選択</h2>
             <div id="storySelectRows"></div>
         </div>
     </div>
@@ -955,7 +966,7 @@
 (function() {
     // 配信用の軽量版(コメント・空白を除いたもの)。編集はjs/script.jsで行い、tools/build.shで作り直す(2026-10-02)。
     // ?v=はバージョン(.title-versionの末尾3桁)と同じ番号にし、更新のたびに上げる(古いものがキャッシュに残らないように)
-    var SCRIPT_URL = 'js/script.min.js?v=10122';
+    var SCRIPT_URL = 'js/script.min.js?v=10123';
     var bar = document.getElementById('nowLoadingBar');
     var percentEl = document.getElementById('nowLoadingPercent');
     var settled = false; // フォールバック(タイムアウト)と正常読み込みの、どちらか一方だけが実行されるようにするためのフラグ
