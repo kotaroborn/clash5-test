@@ -835,6 +835,14 @@
     </div>
 </div>
 
+<div id="diffConfirmPanel" class="confirm-panel confirm-panel-standalone">
+    <p class="confirm-text" id="diffConfirmText"></p>
+    <div class="confirm-btns">
+        <button onclick="diffConfirmNo()">NO</button>
+        <button onclick="diffConfirmYes()" class="confirm-ok">YES</button>
+    </div>
+</div>
+
 <div id="storySelectOverlay" class="popup-overlay" onclick="if (event.target.id === 'storySelectOverlay') closeStorySelect()">
     <div class="popup-panel story-select-panel">
         <button class="popup-close" onclick="closeStorySelect()">×</button>
