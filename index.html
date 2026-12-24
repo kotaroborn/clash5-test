@@ -148,7 +148,16 @@
     <button id="versusBtn" class="text-btn" onclick="tapFlickerThen(this, () => goVersusSelect())" disabled style="display:none;">LOCAL V.S.</button>
     <button id="onlineBtn" class="text-btn" onclick="tapFlickerThen(this, () => goOnlineLobby())" disabled style="display:none;">ONLINE V.S.</button>
     <button id="vsMenuBtn" class="text-btn" onclick="tapFlickerThen(this, () => openVsMenu())" style="display:none;">V.S. MODE ▶</button>
-    <button id="vsBackBtn" class="text-btn" onclick="tapFlickerThen(this, () => closeVsMenu())" style="display:none;">◀ BACK</button>
+    <!-- STORY MODEの中のメニュー(2026-12-24): 難易度(EASY/NORMAL/HARD)と章(STORY 1〜5)を、V.S. MODEと同じようにタイトルのメニュー内で選ぶ -->
+    <button id="sdEasyBtn" class="text-btn tm-sub tm-hide diff-easy" onclick="tapFlickerThen(this, () => chooseDifficulty('easy'))">EASY</button>
+    <button id="sdNormalBtn" class="text-btn tm-sub tm-hide" onclick="tapFlickerThen(this, () => chooseDifficulty('normal'))">NORMAL</button>
+    <button id="sdHardBtn" class="text-btn tm-sub tm-hide diff-hard" onclick="tapFlickerThen(this, () => chooseDifficulty('hard'))">HARD</button>
+    <button id="scBtn0" class="text-btn tm-sub tm-hide" onclick="tapFlickerThen(this, () => startStoryFrom(0))"></button>
+    <button id="scBtn1" class="text-btn tm-sub tm-hide" onclick="tapFlickerThen(this, () => startStoryFrom(1))"></button>
+    <button id="scBtn2" class="text-btn tm-sub tm-hide" onclick="tapFlickerThen(this, () => startStoryFrom(2))"></button>
+    <button id="scBtn3" class="text-btn tm-sub tm-hide" onclick="tapFlickerThen(this, () => startStoryFrom(3))"></button>
+    <button id="scBtn4" class="text-btn tm-sub tm-hide" onclick="tapFlickerThen(this, () => startStoryFrom(4))"></button>
+    <button id="vsBackBtn" class="text-btn" onclick="tapFlickerThen(this, () => titleMenuBack())" style="display:none;">◀ BACK</button>
     <div id="vsMenuLabel" style="display:none;">V.S. MODE</div>
     <button id="rushBtn" class="text-btn" onclick="tapFlickerThen(this, () => goRushStart())" disabled style="display:none;">BATTLE RUSH</button>
     <button id="bonusContentsBtn" class="text-btn" onclick="openBonusContents()" style="display:none;">BONUS</button>
@@ -823,33 +832,11 @@
 </div>
 
 <!-- SUB STORY一覧/閲覧ポップアップ -->
-<!-- STORY選択(2026-10-02): 倒した章と、次に挑む章から選べる。まだの章は？？？ -->
-<!-- 難易度の選択(2026-12-22): EASYかHARDが遊べる時だけ、STORY MODEを押した後に出す -->
-<div id="storyDiffOverlay" class="popup-overlay" onclick="if (event.target.id === 'storyDiffOverlay') closeDifficultySelect()">
-    <div class="popup-panel story-select-panel">
-        <button class="popup-close" onclick="closeDifficultySelect()">×</button>
-        <div class="howto-content">
-            <h2>難易度選択</h2>
-            <div id="storyDiffRows"></div>
-        </div>
-    </div>
-</div>
-
 <div id="diffConfirmPanel" class="confirm-panel confirm-panel-standalone">
     <p class="confirm-text" id="diffConfirmText"></p>
     <div class="confirm-btns">
         <button onclick="diffConfirmNo()">NO</button>
         <button onclick="diffConfirmYes()" class="confirm-ok">YES</button>
-    </div>
-</div>
-
-<div id="storySelectOverlay" class="popup-overlay" onclick="if (event.target.id === 'storySelectOverlay') closeStorySelect()">
-    <div class="popup-panel story-select-panel">
-        <button class="popup-close" onclick="closeStorySelect()">×</button>
-        <div class="howto-content">
-            <h2 id="storySelectTitle">STORY選択</h2>
-            <div id="storySelectRows"></div>
-        </div>
     </div>
 </div>
 
